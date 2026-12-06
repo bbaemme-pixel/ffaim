@@ -1,0 +1,12 @@
+{
+  "build_id": "REPLACE_ME",
+  "pkg": "com.dts.freefireth",
+  "lib": "libil2cpp.so",
+  "pl_list_off":   "0x0",
+  "cam_ptr_off":   "0x0",
+  "cam_rot_off":   "0x0",
+  "entity_pos_off":  "0x0",
+  "entity_team_off": "0x0",
+  "entity_hp_off":   "0x0",
+  "notes": "Isi dari il2cpp dump. Nilai 0 → engine auto-halt."
+}
