@@ -76,7 +76,7 @@ class OverlayService : Service() {
         tv.setOnTouchListener { v, e ->
             when (e.action) {
                 MotionEvent.ACTION_DOWN -> { dX = p.x; dY = p.y; lX = e.rawX.toInt(); lY = e.rawY.toInt(); false }
-                MotionEvent.ACTION_MOVE -> { p.x = dX + (e.rawX - lX); p.y = dY + (e.rawY - lY); wm.updateViewLayout(v, p); true }
+                MotionEvent.ACTION_MOVE -> { p.x = dX + (e.rawX - lX).toInt(); p.y = dY + (e.rawY - lY).toInt(); wm.updateViewLayout(v, p); true }
                 MotionEvent.ACTION_UP -> {
                     if (kotlin.math.abs(e.rawX - lX) < 8 && kotlin.math.abs(e.rawY - lY) < 8) togglePanel()
                     true

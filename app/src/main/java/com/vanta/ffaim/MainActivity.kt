@@ -26,14 +26,14 @@ class MainActivity : AppCompatActivity() {
         box.addView(Button(this).apply {
             text = "Start Service"
             setOnClickListener {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(this)) {
-                    Toast.makeText(this, "Overlay belum diizinkan", Toast.LENGTH_SHORT).show(); return@setOnClickListener
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(this@MainActivity)) {
+                    Toast.makeText(this@MainActivity, "Overlay belum diizinkan", Toast.LENGTH_SHORT).show(); return@setOnClickListener
                 }
-                startForegroundService(Intent(this, OverlayService::class.java))
-                Toast.makeText(this, "running", Toast.LENGTH_SHORT).show()
+                startForegroundService(Intent(this@MainActivity, OverlayService::class.java))
+                Toast.makeText(this@MainActivity, "running", Toast.LENGTH_SHORT).show()
             }
         })
-        box.addView(Button(this).apply { text = "Stop"; setOnClickListener { stopService(Intent(this, OverlayService::class.java)) } })
+        box.addView(Button(this).apply { text = "Stop"; setOnClickListener { stopService(Intent(this@MainActivity, OverlayService::class.java)) } })
         setContentView(box)
     }
 }
