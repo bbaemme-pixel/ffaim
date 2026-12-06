@@ -16,7 +16,7 @@ class AimbotEngine(private val mem: MemReader, private val root: RootBridge) {
     fun shutdown() { scope.cancel(); stop() }
 
     private suspend fun loop() {
-        while (coroutineContext.isActive) {
+        while (currentCoroutineContext().isActive) {
             try {
                 if (!Config.aimOn || !offsetsReady()) { delay(120); continue }
                 if (mem.pid <= 0 || mem.base == 0L) { if (!mem.refresh()) { delay(500); continue } }
